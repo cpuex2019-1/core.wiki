@@ -6,6 +6,7 @@ I format ... op(6) rs(5) rt(5) address/immediate(16)
 J format ... op(6) address(26)  
 
 ### Arithmetric
+|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 | 
 |---|---|---|---|---|---|---|  
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |  
 
