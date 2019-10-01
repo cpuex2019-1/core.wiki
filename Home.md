@@ -13,18 +13,18 @@ J format ... op(6) address(26)
 |Instruction | op | rd | rs | rt | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |ADD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100000 |
-|ADDI rt, rs, immediate | 001000 | ttttt | sssss | iiiii | iiiii | iiiiii |
+|ADDI rt, rs, immediate | 001000 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
 |SUB rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100010 |
 |MUL rd, rs, rt | 011100 | ddddd | sssss | ttttt | 00000 | 000010 |
 |DIV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011010 |
 |MOD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00011 | 011010 |
 |SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 |
 |AND rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100100 |
-|ANDI rt, rs, immediate | 001100 | ttttt | sssss | iiiii | iiiii | iiiiii |
+|ANDI rt, rs, immediate | 001100 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
 |OR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100101 |
-|ORI rt, rs, immediate | 000000 | ttttt | sssss | iiiii | iiiii | iiiiii |
+|ORI rt, rs, immediate | 000000 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
 |XOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100110 |
-|XORI rt, rs, immediate | 001110 | ttttt | sssss | iiiii | iiiii | iiiiii |
+|XORI rt, rs, immediate | 001110 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
 |NOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100111 |
 |SRA rd, rt, sb | 000000 | ddddd | 00000 | ttttt | bbbbb | 000011 |
 |SRL rd, rt, sb | 000000 | ddddd | 00000 | ttttt | bbbbb | 000010 |
