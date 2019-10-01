@@ -57,7 +57,7 @@ J format ... op(6) address(26)
 |JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
 
 // a -> address  
-// h -> hint (will be ignored)  
+// h -> hint (to be ignored)  
 
 ### Other
 |Instruction | op | rd | rs | rt | shamt | funct |
