@@ -21,7 +21,7 @@ J format ... op(6) address(26)
 | AND rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100100 |
 | ANDI rt, rs, immediate | 001100 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
 | OR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100101 |
-| ORI rt, rs, immediate | 000000 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
+| ORI rt, rs, immediate | 001101 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
 | XOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100110 |
 | XORI rt, rs, immediate | 001110 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
 | NOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100111 |
