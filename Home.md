@@ -5,15 +5,36 @@ R format ... op(6) rs(5) rt(5) rd(5) shamt(5) funct(6)
 I format ... op(6) rs(5) rt(5) address/immediate(16)  
 J format ... op(6) address(26)  
 
-### Arithmetric
+### Arithmetric & Logic
+|Instruction | op | rs | rt | rd | shamt | funct |
+|---|---|---|---|---|---|---|
+|ADD rd, rs, rt | 000000 | sssss | ttttt | ddddd | 00000 | 100000 |
+|ADDI rd, rs, immediate | 001000 | sssss | ttttt | iiiii | iiiii | iiiiii |
+|SUB rd, rs, rt | ****** | sssss | ttttt | ddddd | ***** | ***** |
+|SUBI rd, rs, immediate | ****** | sssss | ttttt | iiiii | iiiii | iiiiii |
+|MUL rd, rs, rt | 011100 | sssss | ttttt | ddddd | 00000 | 000010 |
+|DIV rd, rs, rt | 000000 | sssss | ttttt | ddddd | 00010 | 011010 |
+|MOD rd, rs, rt | 000000 | sssss | ttttt | ddddd | 00011 | 011010 |
+|AND rd, rs, rt | 000000 | sssss | ttttt | ddddd | 00000 | 100100 |
+|ANDI rd, rs, immediate | 001100 | sssss | ttttt | iiiii | iiiii | iiiiii |
+|OR rd, rs, rt | ****** | sssss | ttttt | ddddd | ***** | ****** |
+|ORI rd, rs, immediate | 000000 | sssss | ttttt | iiiii | iiiii | iiiiii |
+|SRA rd, rs, sb | 000000 | 00000 | ttttt | ddddd | bbbbb | 000011 |
+|SRL rd, rs, sb | 000000 | 00000 | ttttt | ddddd | bbbbb | 000010 |
+|SLA rd, rs, sb | 000000 | 00000 | ttttt | ddddd | bbbbb | ****** |
+|SLL rd, rs, sb | 000000 | 00000 | ttttt | ddddd | bbbbb | ****** |
+
+### Data Move (Yet)
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
 |---|---|---|---|---|---|---|
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
+|LW rt offset(base) | 100000 | bbbbb | rt | ooooo | ooooo | oooooo |
+|LB rt offset(base) | ****** | ***** | ***** | ***** | ******| ****** |
+|SW rt offset(base) | ****** | ***** | ***** | ***** | ******| ****** |
+|SB rt offset(base) | ****** | ***** | ***** | ***** | ******| ****** |
+|MOV ***** | 000000 | rs | rt | rd | 00000 | 100000 |
+
+
+
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
@@ -21,10 +42,6 @@ J format ... op(6) address(26)
 
 ADDI rt rs immediate
 001000 rs rt immediate
-
-SUB // fill later
-
-SUBI // fill later
 
 MUL rs, 
 011100 rs rt rd 0000 000010
