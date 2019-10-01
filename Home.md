@@ -36,7 +36,7 @@ J format ... op(6) address(26)
 |LB rt offset(base) | 100000 | ttttt | bbbbb | fffff | fffff | ffffff |
 |SW rt offset(base) | 101011 | bbbbb | ttttt | fffff | fffff | ffffff |
 |SB rt offset(base) | 101000 | bbbbb | ttttt | fffff | fffff | ffffff |
-|MOV ***** | ****** | ***** | ***** | ***** | ***** | ****** |
+|MOV rt, rs| 000000 | ttttt | sssss | 00000 | 00000 | 100000 |
 
 
 ### Branch
@@ -56,6 +56,4 @@ J format ... op(6) address(26)
 |Instruction | op | rd | rs | rt | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |NOP | 000000 | 00000 | 00000 | 00000 | 00000 | 000000 |
-|MOV rt, rs| 000000 | ttttt | sssss | 00000 | 00000 | 100000 |
-
 
