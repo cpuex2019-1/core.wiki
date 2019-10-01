@@ -68,10 +68,6 @@ J format ... op(6) address(26)
 
 ## Opecode list
 
-### R format
-### I format
-### J format
-
 | Instruction | opcode | format |
 |:-:|:-:|:-:|
 | NOP | 000000 | R |
