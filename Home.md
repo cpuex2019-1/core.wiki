@@ -22,9 +22,9 @@ J format ... op(6) address(26)
 | ANDI rt, rs, immediate | 001100 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
 | OR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100101 |
 | ORI rt, rs, immediate | 001101 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
+| NOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100111 |
 | XOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100110 |
 | XORI rt, rs, immediate | 001110 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
-| NOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100111 |
 | SRA rd, rt, sb | 000000 | ddddd | 00000 | ttttt | bbbbb | 000011 |
 | SRL rd, rt, sb | 000000 | ddddd | 00000 | ttttt | bbbbb | 000010 |
 | SLL rd, rt, sb | 000000 | ddddd | 00000 | ttttt | bbbbb | 000000 |
@@ -65,3 +65,32 @@ J format ... op(6) address(26)
 | NOP | 000000 | 00000 | 00000 | 00000 | 00000 | 000000 |
 | OUT rs | 111111 | 00000 | sssss | ***** | ***** | ****** |
 
+
+## Opecode list
+
+### R format
+### I format
+### J format
+
+| Instruction | opcode | format |
+|:-:|:-:|:-:|
+| ADD | 000000 | R |
+| ADDI | 000000 | R |
+| SUB | 000000 | R |
+| MUL | 000000 | R |
+| DIV | 000000 | R |
+| MOD | 000000 | R |
+| SLT | 000000 | R |
+| AND | 000000 | R |
+| ANDI | 000000 | R |
+| OR | 000000 | R |
+| ORI | 000000 | R |
+| NOR | 000000 | R |
+| XOR | 000000 | R |
+| XORI | 000000 | R |
+| ADD | 000000 | R |
+| ADD | 000000 | R |
+| ADD | 000000 | R |
+| ADD | 000000 | R |
+| ADD | 000000 | R |
+| ADD | 000000 | R |
