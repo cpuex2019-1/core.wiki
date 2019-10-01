@@ -31,7 +31,7 @@ J format ... op(6) address(26)
 // m -> immediate  
 
 
-### Data Move (Yet)
+### Data Move
 | Instruction | op | rd | rs | rt | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | LW rt, offset(base) | 100011 | ttttt | bbbbb | fffff | fffff | ffffff |
@@ -42,7 +42,7 @@ J format ... op(6) address(26)
 
 // b -> base  
 // f -> offset  
-//\* -> syntax sugar  
+// * -> syntax sugar  
 
 ### Branch
 |Instruction | op | rd | rs | rt | shamt | funct |
