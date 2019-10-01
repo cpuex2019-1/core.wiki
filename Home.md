@@ -6,8 +6,7 @@ R format ... op(6) rs(5) rt(5) rd(5) shamt(5) funct(6)
 I format ... op(6) rs(5) rt(5) address/immediate(16)  
 J format ... op(6) address(26)  
 
-
-* ... syntax sugar
+\* ... syntax sugar
 
 ### Arithmetric & Logic
 |Instruction | op | rd | rs | rt | shamt | funct |
