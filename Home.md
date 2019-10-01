@@ -7,7 +7,7 @@ I format ... op(6) rs(5) rt(5) address/immediate(16)
 J format ... op(6) address(26)  
 
 
-### Arithmetric & Logic (Yet)
+### Arithmetric & Logic
 |Instruction | op | rd | rs | rt | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |ADD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100000 |
@@ -39,7 +39,7 @@ J format ... op(6) address(26)
 |MOV ***** | ****** | ***** | ***** | ***** | ***** | ****** |
 
 
-### Branch (Yet)
+### Branch
 |Instruction | op | rd | rs | rt | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |BC offset | 110010 | fffff | fffff | fffff | fffff | ffffff |
@@ -52,7 +52,7 @@ J format ... op(6) address(26)
 |JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
 
 
-### Other (Yet)
+### Other
 |Instruction | op | rd | rs | rt | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |Nop | 000000 | 00000 | 00000 | 00000 | 00000 | 000000 |
