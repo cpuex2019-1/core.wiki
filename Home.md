@@ -35,8 +35,8 @@ J format ... op(6) address(26)
 ### Data Move (Yet)
 | Instruction | op | rd | rs | rt | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| LW rt, offset(base) | 100000 | ttttt | bbbbb | fffff | fffff | ffffff |
-| LB rt, offset(base) | 100011 | ttttt | bbbbb | fffff | fffff | ffffff |
+| LW rt, offset(base) | 100011 | ttttt | bbbbb | fffff | fffff | ffffff |
+| LB rt, offset(base) | 100000 | ttttt | bbbbb | fffff | fffff | ffffff |
 | SW rt, offset(base) | 101011 | ttttt | bbbbb | fffff | fffff | ffffff |
 | SB rt, offset(base) | 101000 | ttttt | bbbbb | fffff | fffff | ffffff |
 | *MOV rt, rs| 000000 | ttttt | sssss | 00000 | 00000 | 100000 |
@@ -50,11 +50,11 @@ J format ... op(6) address(26)
 | BC offset | 110010 | fffff | fffff | fffff | fffff | ffffff |
 | BEQ rs rt offset | 000100 | sssss | ttttt | fffff | fffff | ffffff |
 | BNE rs rt offset | 000101 | sssss | ttttt | fffff | fffff | ffffff |
-| J address | 000010 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
-| JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
-| JALR rt rs | 000000 | ttttt | sssss | 00000 | hhhhh | aaaaa |
+| J address | 000010 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa |
 | JR rs | 000000 | 00000 | sssss | 00000 | hhhhh | 001001 |
-| JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
+| JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa |
+| JALR rt rs | 000000 | ttttt | sssss | 00000 | hhhhh | 001001 |
+
 
 // a -> address  
 // h -> hint (to be ignored)  
@@ -74,23 +74,36 @@ J format ... op(6) address(26)
 
 | Instruction | opcode | format |
 |:-:|:-:|:-:|
+| NOP | 000000 | R |
 | ADD | 000000 | R |
-| ADDI | 000000 | R |
 | SUB | 000000 | R |
-| MUL | 000000 | R |
 | DIV | 000000 | R |
 | MOD | 000000 | R |
 | SLT | 000000 | R |
 | AND | 000000 | R |
-| ANDI | 000000 | R |
 | OR | 000000 | R |
-| ORI | 000000 | R |
 | NOR | 000000 | R |
 | XOR | 000000 | R |
-| XORI | 000000 | R |
-| ADD | 000000 | R |
-| ADD | 000000 | R |
-| ADD | 000000 | R |
-| ADD | 000000 | R |
-| ADD | 000000 | R |
-| ADD | 000000 | R |
+| SRA | 000000 | R |
+| SRL | 000000 | R |
+| SLL | 000000 | R |
+| *MOV | 000000 | *R |
+| BNE | 000000 | R |
+| JR | 000000 | R |
+| JALR | 000000 | R |
+
+| J | 000010 | J |
+| JAL | 000011 | J |
+| BEQ | 000100 | R |
+| BNE | 000101 | R |
+| ADDI | 001000 | I |
+| ANDI | 001100 | I |
+| ORI | 001101 | I |
+| XORI | 001110 | I |
+| MUL | 011100 | R |
+| LB | 100000 | I |
+| LW | 100011 | I |
+| SB | 101000 | I |
+| SW | 101011 | I |
+| BC | 110010 | R |
+| OUT | 111111 | R |
