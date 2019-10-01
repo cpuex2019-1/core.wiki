@@ -5,13 +5,14 @@ R format ... op(6) rs(5) rt(5) rd(5) shamt(5) funct(6)
 I format ... op(6) rs(5) rt(5) address/immediate(16)  
 J format ... op(6) address(26)  
 
+i
+
 ### Arithmetric & Logic (Yet)
 |Instruction | op | rs | rt | rd | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |ADD rd, rs, rt | 000000 | sssss | ttttt | ddddd | 00000 | 100000 |
 |ADDI rd, rs, immediate | 001000 | sssss | ttttt | iiiii | iiiii | iiiiii |
-|SUB rd, rs, rt | ****** | sssss | ttttt | ddddd | ***** | ***** |
-|SUBI rd, rs, immediate | ****** | sssss | ttttt | iiiii | iiiii | iiiiii |
+|SUB rd, rs, rt | 000000 | sssss | ttttt | ddddd | 00000 | 100010 |
 |MUL rd, rs, rt | 011100 | sssss | ttttt | ddddd | 00000 | 000010 |
 |DIV rd, rs, rt | 000000 | sssss | ttttt | ddddd | 00010 | 011010 |
 |MOD rd, rs, rt | 000000 | sssss | ttttt | ddddd | 00011 | 011010 |
@@ -45,3 +46,9 @@ J format ... op(6) address(26)
 |JALR rd rs | 000000 | sssss | 00000 | ddddd | hhhhh | aaaaa |
 |JR rs | 000000 | sssss | 00000 | 00000 | hint | 001001 |
 |JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
+
+
+### Other (Yet)
+|Instruction | op | rs | rt | rd | shamt | funct |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|Nop | 000000 | 00000 | 00000 | 00000 | 00000 | 000000 |
