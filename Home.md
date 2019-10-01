@@ -91,7 +91,6 @@ J format ... op(6) address(26)
 | BNE | 000000 | R |
 | JR | 000000 | R |
 | JALR | 000000 | R |
-
 | J | 000010 | J |
 | JAL | 000011 | J |
 | BEQ | 000100 | R |
