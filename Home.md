@@ -5,7 +5,7 @@ R format ... op(6) rs(5) rt(5) rd(5) shamt(5) funct(6)
 I format ... op(6) rs(5) rt(5) address/immediate(16)  
 J format ... op(6) address(26)  
 
-### Arithmetric & Logic
+### Arithmetric & Logic (Yet)
 |Instruction | op | rs | rt | rd | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |ADD rd, rs, rt | 000000 | sssss | ttttt | ddddd | 00000 | 100000 |
@@ -25,7 +25,7 @@ J format ... op(6) address(26)
 |SLL rd, rs, sb | 000000 | 00000 | ttttt | ddddd | bbbbb | ****** |
 
 ### Data Move (Yet)
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
+|Instruction | op | rs | rt | rd | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |LW rt offset(base) | 100000 | bbbbb | rt | ooooo | ooooo | oooooo |
 |LB rt offset(base) | ****** | ***** | ***** | ***** | ****** | ****** |
@@ -33,17 +33,15 @@ J format ... op(6) address(26)
 |SB rt offset(base) | ****** | ***** | ***** | ***** | ****** | ****** |
 |MOV ***** | ****** | ***** | ***** | ***** | ***** | ****** |
 
+
+### Branch (Yet)
+|Instruction | op | rs | rt | rd | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
-|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
-
-ADDI rt rs immediate
-001000 rs rt immediate
-
-MUL rs, 
-011100 rs rt rd 0000 000010
-
-DIV
-000000 rs rt rd 
+|BC offset | 110010 | ooooo | ooooo | ooooo | ooooo | oooooo |
+|BEQ rs rt offset | 000100 | sssss | ttttt | ooooo | ooooo | oooooo |
+|BNE rs rt offset | 000101 | sssss | ttttt | ooooo | ooooo | oooooo |
+|J address | 000010 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
+|JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
+|JALR rd rs | 000000 | sssss | 00000 | ddddd | hhhhh | aaaaa |
+|JR rs | 000000 | sssss | 00000 | 00000 | hint | 001001 |
+|JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
