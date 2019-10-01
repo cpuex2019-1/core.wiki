@@ -1,4 +1,4 @@
-# Specification of Nikujaga Architecture
+# Specification of NIKUJAGA Architecture
 
 
 ## Mnemonic -> Byte code  
