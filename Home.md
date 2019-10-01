@@ -11,6 +11,13 @@ J format ... op(6) address(26)
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
+|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
+|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
+|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
+|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
+|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
+|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
+|ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
 
 ADDI rt rs immediate
 001000 rs rt immediate
