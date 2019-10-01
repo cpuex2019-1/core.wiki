@@ -27,7 +27,7 @@ J format ... op(6) address(26)
 ### Data Move (Yet)
 |Instruction | op | rs | rt | rd | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|LW rt offset(base) | 100000 | bbbbb | rt | ooooo | ooooo | oooooo |
+|LW rt offset(base) | 100000 | bbbbb | rt | fffff | fffff | ffffff |
 |LB rt offset(base) | ****** | ***** | ***** | ***** | ****** | ****** |
 |SW rt offset(base) | ****** | ***** | ***** | ***** | ****** | ****** |
 |SB rt offset(base) | ****** | ***** | ***** | ***** | ****** | ****** |
@@ -37,9 +37,9 @@ J format ... op(6) address(26)
 ### Branch (Yet)
 |Instruction | op | rs | rt | rd | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|BC offset | 110010 | ooooo | ooooo | ooooo | ooooo | oooooo |
-|BEQ rs rt offset | 000100 | sssss | ttttt | ooooo | ooooo | oooooo |
-|BNE rs rt offset | 000101 | sssss | ttttt | ooooo | ooooo | oooooo |
+|BC offset | 110010 | fffff | fffff | fffff | fffff | ffffff |
+|BEQ rs rt offset | 000100 | sssss | ttttt | fffff | fffff | ffffff |
+|BNE rs rt offset | 000101 | sssss | ttttt | fffff | fffff | ffffff |
 |J address | 000010 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
 |JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
 |JALR rd rs | 000000 | sssss | 00000 | ddddd | hhhhh | aaaaa |
