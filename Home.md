@@ -30,16 +30,20 @@ J format ... op(6) address(26)
 |SRL rd, rt, sb | 000000 | ddddd | 00000 | ttttt | bbbbb | 000010 |
 |SLL rd, rt, sb | 000000 | ddddd | 00000 | ttttt | bbbbb | 000000 |
 
+// m -> immediate
+
 
 ### Data Move (Yet)
 |Instruction | op | rd | rs | rt | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-|LW rt offset(base) | 100000 | ttttt | bbbbb | fffff | fffff | ffffff |
-|LB rt offset(base) | 100000 | ttttt | bbbbb | fffff | fffff | ffffff |
-|SW rt offset(base) | 101011 | bbbbb | ttttt | fffff | fffff | ffffff |
-|SB rt offset(base) | 101000 | bbbbb | ttttt | fffff | fffff | ffffff |
+|LW rt, offset(base) | 100000 | ttttt | bbbbb | fffff | fffff | ffffff |
+|LB rt, offset(base) | 100000 | ttttt | bbbbb | fffff | fffff | ffffff |
+|SW rt, offset(base) | 101011 | ttttt | bbbbb | fffff | fffff | ffffff |
+|SB rt, offset(base) | 101000 | ttttt | bbbbb | fffff | fffff | ffffff |
 |*MOV rt, rs| 000000 | ttttt | sssss | 00000 | 00000 | 100000 |
 
+// b -> base
+// f -> offset
 
 ### Branch
 |Instruction | op | rd | rs | rt | shamt | funct |
@@ -53,6 +57,8 @@ J format ... op(6) address(26)
 |JR rs | 000000 | 00000 | sssss | 00000 | hhhhh | 001001 |
 |JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaa |
 
+// a -> address
+// h -> hint (will be 00000)
 
 ### Other
 |Instruction | op | rd | rs | rt | shamt | funct |
