@@ -7,7 +7,7 @@ J format ... op(6) address(26)
 
 ### Arithmetric & Logic
 |Instruction | op | rs | rt | rd | shamt | funct |
-|---|---|---|---|---|---|---|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |ADD rd, rs, rt | 000000 | sssss | ttttt | ddddd | 00000 | 100000 |
 |ADDI rd, rs, immediate | 001000 | sssss | ttttt | iiiii | iiiii | iiiiii |
 |SUB rd, rs, rt | ****** | sssss | ttttt | ddddd | ***** | ***** |
@@ -26,15 +26,14 @@ J format ... op(6) address(26)
 
 ### Data Move (Yet)
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
-|---|---|---|---|---|---|---|
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |LW rt offset(base) | 100000 | bbbbb | rt | ooooo | ooooo | oooooo |
-|LB rt offset(base) | ****** | ***** | ***** | ***** | ******| ****** |
-|SW rt offset(base) | ****** | ***** | ***** | ***** | ******| ****** |
-|SB rt offset(base) | ****** | ***** | ***** | ***** | ******| ****** |
-|MOV ***** | 000000 | rs | rt | rd | 00000 | 100000 |
+|LB rt offset(base) | ****** | ***** | ***** | ***** | ****** | ****** |
+|SW rt offset(base) | ****** | ***** | ***** | ***** | ****** | ****** |
+|SB rt offset(base) | ****** | ***** | ***** | ***** | ****** | ****** |
+|MOV ***** | ****** | ***** | ***** | ***** | ***** | ****** |
 
-
-
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
 |ADD rd, rs, rt | 000000 | rs | rt | rd | 00000 | 100000 |
