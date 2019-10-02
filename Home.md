@@ -13,7 +13,7 @@ J format ... op(6) address(26)
 | ADD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100000 |
 | ADDI rt, rs, immediate | 001000 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
 | SUB rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100010 |
-| MUL rd, rs, rt | 011100 | ddddd | sssss | ttttt | 00000 | 000010 |
+| MUL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011000 |
 | DIV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011010 |
 | MOD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00011 | 011010 |
 | SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 |
@@ -73,6 +73,7 @@ J format ... op(6) address(26)
 | NOP | 000000 | R |
 | ADD | 000000 | R |
 | SUB | 000000 | R |
+| MUL | 000000 | R |
 | DIV | 000000 | R |
 | MOD | 000000 | R |
 | SLT | 000000 | R |
@@ -94,7 +95,6 @@ J format ... op(6) address(26)
 | ANDI | 001100 | I |
 | ORI | 001101 | I |
 | XORI | 001110 | I |
-| MUL | 011100 | R |
 | LB | 100000 | I |
 | LW | 100011 | I |
 | SB | 101000 | I |
