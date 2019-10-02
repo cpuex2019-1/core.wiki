@@ -11,22 +11,22 @@ J format ... op(6) address(26)
 | Instruction | op | rd | rs | rt | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | ADD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100000 |
-| ADDI rt, rs, immediate | 001000 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
+| ADDI rd, rs, immediate | 001000 | ddddd | sssss | mmmmm | mmmmm | mmmmmm |
 | SUB rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100010 |
 | MUL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011000 |
 | DIV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011010 |
 | MOD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00011 | 011010 |
 | SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 |
 | AND rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100100 |
-| ANDI rt, rs, immediate | 001100 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
+| ANDI rd, rs, immediate | 001100 | ddddd | sssss | mmmmm | mmmmm | mmmmmm |
 | OR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100101 |
-| ORI rt, rs, immediate | 001101 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
+| ORI rd, rs, immediate | 001101 | ddddd | sssss | mmmmm | mmmmm | mmmmmm |
 | NOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100111 |
 | XOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100110 |
-| XORI rt, rs, immediate | 001110 | ttttt | sssss | mmmmm | mmmmm | mmmmmm |
-| SRA rd, rt, sb | 000000 | ddddd | 00000 | ttttt | bbbbb | 000011 |
-| SRL rd, rt, sb | 000000 | ddddd | 00000 | ttttt | bbbbb | 000010 |
-| SLL rd, rt, sb | 000000 | ddddd | 00000 | ttttt | bbbbb | 000000 |
+| XORI rd, rs, immediate | 001110 | ddddd | sssss | mmmmm | mmmmm | mmmmmm |
+| SRA rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000011 |
+| SRL rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000010 |
+| SLL rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000000 |
 
 // m -> immediate  
 
@@ -34,11 +34,11 @@ J format ... op(6) address(26)
 ### Data Move
 | Instruction | op | rd | rs | rt | shamt | funct |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| LW rt, offset(base) | 100011 | ttttt | bbbbb | fffff | fffff | ffffff |
-| LB rt, offset(base) | 100000 | ttttt | bbbbb | fffff | fffff | ffffff |
-| SW rt, offset(base) | 101011 | ttttt | bbbbb | fffff | fffff | ffffff |
-| SB rt, offset(base) | 101000 | ttttt | bbbbb | fffff | fffff | ffffff |
-| *MOV rt, rs| 000000 | ttttt | sssss | 00000 | 00000 | 100000 |
+| LW rd, offset(base) | 100011 | ddddd | bbbbb | fffff | fffff | ffffff |
+| LB rd, offset(base) | 100000 | ddddd | bbbbb | fffff | fffff | ffffff |
+| SW rd, offset(base) | 101011 | ddddd | bbbbb | fffff | fffff | ffffff |
+| SB rd, offset(base) | 101000 | ddddd | bbbbb | fffff | fffff | ffffff |
+| *MOV rd, rs| 000000 | ddddd | sssss | 00000 | 00000 | 100000 |
 
 // b -> base  
 // f -> offset  
@@ -53,7 +53,7 @@ J format ... op(6) address(26)
 | J address | 000010 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa |
 | JR rs | 000000 | 00000 | sssss | 00000 | hhhhh | 001001 |
 | JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa |
-| JALR rt rs | 000000 | ttttt | sssss | 00000 | hhhhh | 001001 |
+| JALR rd rs | 000000 | ddddd | sssss | 00000 | hhhhh | 001001 |
 
 
 // a -> address  
