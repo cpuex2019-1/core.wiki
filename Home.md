@@ -66,27 +66,31 @@ J format ... op(6) address(26)
 | OUT rs | 111111 | 00000 | sssss | ***** | ***** | ****** |
 
 
-## Opecode list
+## funct field list (opcode = 000000)
+| Instruction | funct |
+|:-:|:-:|:-:|
+| NOP | 000000 |
+| SLL | 000000 |
+| SRL | 000010 |
+| SRA | 000011 |
+| JR | 001001 |
+| JALR | 001001 |
+| MUL | 011000 |
+| DIV | 011010 |
+| MOD | 011010 |
+| ADD | 100000 |
+| *MOV | 100000 |
+| SUB | 100010 |
+| AND | 100100 |
+| OR | 100101 |
+| XOR | 100110 |
+| NOR | 100111 |
+| SLT | 101010 |
+
+
 
 | Instruction | opcode | format |
 |:-:|:-:|:-:|
-| NOP | 000000 | R |
-| ADD | 000000 | R |
-| SUB | 000000 | R |
-| MUL | 000000 | R |
-| DIV | 000000 | R |
-| MOD | 000000 | R |
-| SLT | 000000 | R |
-| AND | 000000 | R |
-| OR | 000000 | R |
-| NOR | 000000 | R |
-| XOR | 000000 | R |
-| SRA | 000000 | R |
-| SRL | 000000 | R |
-| SLL | 000000 | R |
-| *MOV | 000000 | *R |
-| JR | 000000 | R |
-| JALR | 000000 | R |
 | J | 000010 | J |
 | JAL | 000011 | J |
 | BEQ | 000100 | I |
