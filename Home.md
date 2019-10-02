@@ -68,7 +68,7 @@ J format ... op(6) address(26)
 
 ## funct field list (opcode = 000000)
 | Instruction | funct |
-|:-:|:-:|:-:|
+|:-:|:-:|
 | NOP | 000000 |
 | SLL | 000000 |
 | SRL | 000010 |
