@@ -88,8 +88,8 @@ J format ... op(6) address(26)
 | JALR | 000000 | R |
 | J | 000010 | J |
 | JAL | 000011 | J |
-| BEQ | 000100 | R |
-| BNE | 000101 | R |
+| BEQ | 000100 | I |
+| BNE | 000101 | I |
 | ADDI | 001000 | I |
 | ANDI | 001100 | I |
 | ORI | 001101 | I |
