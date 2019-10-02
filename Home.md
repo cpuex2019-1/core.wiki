@@ -88,7 +88,7 @@ J format ... op(6) address(26)
 | SLT | 101010 |
 
 
-
+### Opcode list
 | Instruction | opcode | format |
 |:-:|:-:|:-:|
 | J | 000010 | J |
