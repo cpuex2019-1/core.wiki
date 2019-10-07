@@ -27,39 +27,39 @@ rd ... target operand
 | NOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100111 | rd <- rs NOR rt |
 | XOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100110 | rd <- rs XOR rt |
 | XORI rd, rs, immediate | 001110 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs XOR immediate |
-| SRAI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000011 | * |
-| SRLI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000010 | * |
-| SLLI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000000 | * |
-| SRA rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000111 | * |
-| SRL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 | * |
-| SLL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 | * |
+| SRAI rd, rs, immediate | 000000 | ddddd | sssss | 00000 | mmmmm | 000011 | rd <- rs >>> immediate |
+| SRLI rd, rs, immediate | 000000 | ddddd | sssss | 00000 | mmmmm | 000010 | rd <- rs >> immediate |
+| SLLI rd, rs, immediate | 000000 | ddddd | sssss | 00000 | mmmmm | 000000 | rd <- rs << immediate |
+| SRA rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000111 | rd <- rs >>> rt[4:0] |
+| SRL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 | rd <- rs >> rt[4:0] |
+| SLL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 | rd <- rs << rt[4:0] |
 
 // m -> immediate  
 
 
 ### Data Move
-| Instruction | op | rd | rs | rt | shamt | funct |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| LW rd, offset(base) | 100011 | ddddd | bbbbb | fffff | fffff | ffffff |
-| LB rd, offset(base) | 100000 | ddddd | bbbbb | fffff | fffff | ffffff |
-| SW rd, offset(base) | 101011 | ddddd | bbbbb | fffff | fffff | ffffff |
-| SB rd, offset(base) | 101000 | ddddd | bbbbb | fffff | fffff | ffffff |
-| *MOV rd, rs| 000000 | ddddd | sssss | 00000 | 00000 | 100000 |
+| Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| LW rd, offset(base) | 100011 | ddddd | bbbbb | fffff | fffff | ffffff | rd <- M[base + offset] |
+| LB rd, offset(base) | 100000 | ddddd | bbbbb | fffff | fffff | ffffff | * |
+| SW rd, offset(base) | 101011 | ddddd | bbbbb | fffff | fffff | ffffff | M[base + offset] <- rd |
+| SB rd, offset(base) | 101000 | ddddd | bbbbb | fffff | fffff | ffffff | * |
+| *MOV rd, rs| 000000 | ddddd | sssss | 00000 | 00000 | 100000 | rd <- rs |
 
 // b -> base  
 // f -> offset  
 // * -> syntax sugar  
 
 ### Branch
-|Instruction | op | rd | rs | rt | shamt | funct |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| BC offset | 110010 | fffff | fffff | fffff | fffff | ffffff |
-| BEQ rs rt offset | 000100 | sssss | ttttt | fffff | fffff | ffffff |
-| BNE rs rt offset | 000101 | sssss | ttttt | fffff | fffff | ffffff |
-| J address | 000010 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa |
-| JR rs | 000000 | 00000 | sssss | 00000 | hhhhh | 001001 |
-| JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa |
-| JALR rd rs | 000000 | ddddd | sssss | 00000 | hhhhh | 001001 |
+|Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| BC offset | 110010 | fffff | fffff | fffff | fffff | ffffff | pc <- pc + offset |
+| BEQ rs rt offset | 000100 | sssss | ttttt | fffff | fffff | ffffff | if rs == rt then pc <- pc + offset else pc <- pc + 4 |
+| BNE rs rt offset | 000101 | sssss | ttttt | fffff | fffff | ffffff | if rs != rt then pc <- pc + offset else pc <- pc + 4 |
+| J address | 000010 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa | pc <- address |
+| JR rs | 000000 | 00000 | sssss | 00000 | hhhhh | 001001 | pc <- rs |
+| JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa | r31 <- pc + 4; pc <- address |
+| JALR rd rs | 000000 | ddddd | sssss | 00000 | hhhhh | 001001 | rd <- pc + 4; pc <- rs |
 
 
 // a -> address  
