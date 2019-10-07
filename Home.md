@@ -27,6 +27,9 @@ J format ... op(6) address(26)
 | SRA rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000011 |
 | SRL rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000010 |
 | SLL rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000000 |
+| SRAV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000111 |
+| SRLV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 |
+| SLLV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 |
 
 // m -> immediate  
 
