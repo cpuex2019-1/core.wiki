@@ -19,7 +19,7 @@ rd ... target operand
 | MUL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011000 | rd <- rs * rt |
 | DIV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011010 | rd <- rs / rt |
 | MOD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00011 | 011010 | rd <- rs % rt |
-| SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 | * |
+| SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 | if rs == rt then rd <- 1 else rd <- 0 |
 | AND rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100100 | rd <- rs AND rt |
 | ANDI rd, rs, immediate | 001100 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs AND immediate |
 | OR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100101 | rd <- rs OR rt |
