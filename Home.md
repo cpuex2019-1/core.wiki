@@ -11,28 +11,28 @@ rt ... right source operand
 rd ... target operand  
 
 ### Arithmetric & Logic
-| Instruction | op | rd | rs | rt | shamt | funct |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| ADD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100000 |
-| ADDI rd, rs, immediate | 001000 | ddddd | sssss | mmmmm | mmmmm | mmmmmm |
-| SUB rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100010 |
-| MUL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011000 |
-| DIV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011010 |
-| MOD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00011 | 011010 |
-| SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 |
-| AND rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100100 |
-| ANDI rd, rs, immediate | 001100 | ddddd | sssss | mmmmm | mmmmm | mmmmmm |
-| OR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100101 |
-| ORI rd, rs, immediate | 001101 | ddddd | sssss | mmmmm | mmmmm | mmmmmm |
-| NOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100111 |
-| XOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100110 |
-| XORI rd, rs, immediate | 001110 | ddddd | sssss | mmmmm | mmmmm | mmmmmm |
-| SRAI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000011 |
-| SRLI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000010 |
-| SLLI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000000 |
-| SRA rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000111 |
-| SRL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 |
-| SLL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 |
+| Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| ADD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100000 | rd <- rs + rt |
+| ADDI rd, rs, immediate | 001000 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs + immediate |
+| SUB rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100010 | rd <- rs - rt |
+| MUL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011000 | rd <- rs * rt |
+| DIV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011010 | rd <- rs / rt |
+| MOD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00011 | 011010 | rd <- rs % rt |
+| SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 | * |
+| AND rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100100 | rd <- rs AND rt |
+| ANDI rd, rs, immediate | 001100 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs AND immediate |
+| OR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100101 | rd <- rs OR rt |
+| ORI rd, rs, immediate | 001101 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs OR immediate |
+| NOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100111 | rd <- rs NOR rt |
+| XOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100110 | rd <- rs XOR rt |
+| XORI rd, rs, immediate | 001110 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs XOR immediate |
+| SRAI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000011 | * |
+| SRLI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000010 | * |
+| SLLI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000000 | * |
+| SRA rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000111 | * |
+| SRL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 | * |
+| SLL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 | * |
 
 // m -> immediate  
 
