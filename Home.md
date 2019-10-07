@@ -1,8 +1,5 @@
 # Specification of NIKUJAGA Architecture
-Last modified: 2019/10/7 16:50  
-!!!!  
-NOTE: SW format will be changed (a little bit strange)  
-!!!!  
+Last modified: 2019/10/7 18:40  
 
 ## Mnemonic -> Byte code  
 R format ... op(6) rs(5) rt(5) rd(5) shamt(5) funct(6)  
@@ -45,8 +42,8 @@ rd ... target operand
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | LW rd, offset(base) | 100011 | ddddd | bbbbb | fffff | fffff | ffffff | rd <- M[base + offset] |
 | LB rd, offset(base) | 100000 | ddddd | bbbbb | fffff | fffff | ffffff | * |
-| SW rd, offset(base) | 101011 | ddddd | bbbbb | fffff | fffff | ffffff | M[base + offset] <- rd |
-| SB rd, offset(base) | 101000 | ddddd | bbbbb | fffff | fffff | ffffff | * |
+| SW rt, offset(base) | 101011 | ttttt | bbbbb | fffff | fffff | ffffff | M[base + offset] <- rd |
+| SB rt, offset(base) | 101000 | ttttt | bbbbb | fffff | fffff | ffffff | * |
 | *MOV rd, rs| 000000 | ddddd | sssss | 00000 | 00000 | 100000 | rd <- rs |
 
 // b -> base  
