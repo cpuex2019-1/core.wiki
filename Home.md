@@ -1,5 +1,5 @@
 # Specification of NIKUJAGA Architecture
-
+Last modified: 2019/10/7 16:50
 
 ## Mnemonic -> Byte code  
 R format ... op(6) rs(5) rt(5) rd(5) shamt(5) funct(6)  
@@ -19,7 +19,7 @@ rd ... target operand
 | MUL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011000 | rd <- rs * rt |
 | DIV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011010 | rd <- rs / rt |
 | MOD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00011 | 011010 | rd <- rs % rt |
-| SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 | if rs == rt then rd <- 1 else rd <- 0 |
+| SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 | if rs < rt then rd <- 1 else rd <- 0 |
 | AND rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100100 | rd <- rs AND rt |
 | ANDI rd, rs, immediate | 001100 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs AND immediate |
 | OR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100101 | rd <- rs OR rt |
@@ -53,12 +53,12 @@ rd ... target operand
 ### Branch
 |Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| BC offset | 110010 | fffff | fffff | fffff | fffff | ffffff | pc <- pc + offset |
-| BEQ rs rt offset | 000100 | sssss | ttttt | fffff | fffff | ffffff | if rs == rt then pc <- pc + offset else pc <- pc + 4 |
-| BNE rs rt offset | 000101 | sssss | ttttt | fffff | fffff | ffffff | if rs != rt then pc <- pc + offset else pc <- pc + 4 |
-| J address | 000010 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa | pc <- address |
+| BC offset | 110010 | fffff | fffff | fffff | fffff | ffffff | pc <- pc + (offset << 2) |
+| BEQ rs rt offset | 000100 | sssss | ttttt | fffff | fffff | ffffff | if rs == rt then pc <- pc + (offset << 2) else pc <- pc + 4 |
+| BNE rs rt offset | 000101 | sssss | ttttt | fffff | fffff | ffffff | if rs != rt then pc <- pc + (offset << 2) else pc <- pc + 4 |
+| J address | 000010 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa | pc <- (address << 2) |
 | JR rs | 000000 | 00000 | sssss | 00000 | hhhhh | 001001 | pc <- rs |
-| JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa | r31 <- pc + 4; pc <- address |
+| JAL address | 000011 | aaaaa | aaaaa | aaaaa | aaaaa | aaaaaa | r31 <- pc + 4; pc <- (address << 2) |
 | JALR rd rs | 000000 | ddddd | sssss | 00000 | hhhhh | 001001 | rd <- pc + 4; pc <- rs |
 
 
