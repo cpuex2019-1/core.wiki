@@ -66,10 +66,10 @@ rd ... target operand
 // h -> hint (to be ignored)  
 
 ### Other
-| Instruction | op | rd | rs | rt | shamt | funct |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| NOP | 000000 | 00000 | 00000 | 00000 | 00000 | 000000 |
-| OUT rs | 111111 | 00000 | sssss | ***** | ***** | ****** |
+| Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| NOP | 000000 | 00000 | 00000 | 00000 | 00000 | 000000 | do nothing |
+| OUT rs | 111111 | 00000 | sssss | ***** | ***** | ****** | * |
 
 
 ## funct field list (opcode = 000000)
