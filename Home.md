@@ -79,6 +79,9 @@ rd ... target operand
 | SLL | 000000 |
 | SRL | 000010 |
 | SRA | 000011 |
+| SLLV | 000100 |
+| SRLV | 000110 |
+| SRAV | 000111 |
 | JR | 001001 |
 | JALR | 001001 |
 | MUL | 011000 |
