@@ -27,12 +27,12 @@ rd ... target operand
 | NOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100111 |
 | XOR rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100110 |
 | XORI rd, rs, immediate | 001110 | ddddd | sssss | mmmmm | mmmmm | mmmmmm |
-| SRA rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000011 |
-| SRL rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000010 |
-| SLL rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000000 |
-| SRAV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000111 |
-| SRLV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 |
-| SLLV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 |
+| SRAI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000011 |
+| SRLI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000010 |
+| SLLI rd, rs, sb | 000000 | ddddd | sssss | 00000 | bbbbb | 000000 |
+| SRA rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000111 |
+| SRL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 |
+| SLL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 |
 
 // m -> immediate  
 
@@ -76,12 +76,12 @@ rd ... target operand
 | Instruction | funct |
 |:-:|:-:|
 | NOP | 000000 |
-| SLL | 000000 |
-| SRL | 000010 |
-| SRA | 000011 |
-| SLLV | 000100 |
-| SRLV | 000110 |
-| SRAV | 000111 |
+| SLLI | 000000 |
+| SRLI | 000010 |
+| SRAI | 000011 |
+| SLL | 000100 |
+| SRL | 000110 |
+| SRA | 000111 |
 | JR | 001001 |
 | JALR | 001001 |
 | MUL | 011000 |
