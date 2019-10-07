@@ -6,8 +6,9 @@ R format ... op(6) rs(5) rt(5) rd(5) shamt(5) funct(6)
 I format ... op(6) rs(5) rt(5) address/immediate(16)  
 J format ... op(6) address(26)  
 
-rs ... left operand
-rt ... right operand
+rs ... left source operand  
+rt ... right source operand  
+rd ... target operand  
 
 ### Arithmetric & Logic
 | Instruction | op | rd | rs | rt | shamt | funct |
