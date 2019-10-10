@@ -34,6 +34,15 @@ rd ... target operand
 | SRL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 | rd <- rs >> rt[4:0] |
 | SLL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 | rd <- rs << rt[4:0] |
 
+### Arithmetric (Float)
+| Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| FADD rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 000000 | rd <- rs +. rt |
+| FSUB rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 000001 | rd <- rs -. rt |
+| FMUL rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 000010 | rd <- rs *. rt |
+| FDIV rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 000011 | rd <- rs /. rt |
+| SQRT rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000100 | rd <- sqrt(rs) |
+
 // m -> immediate  
 
 
