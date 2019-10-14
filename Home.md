@@ -51,13 +51,20 @@ rd ... target operand
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | LW rd, offset(base) | 100011 | ddddd | bbbbb | fffff | fffff | ffffff | rd <- M[base + offset] |
 | LB rd, offset(base) | 100000 | ddddd | bbbbb | fffff | fffff | ffffff | * |
-| SW rt, offset(base) | 101011 | ttttt | bbbbb | fffff | fffff | ffffff | M[base + offset] <- rd |
+| SW rt, offset(base) | 101011 | ttttt | bbbbb | fffff | fffff | ffffff | M[base + offset] <- rt |
 | SB rt, offset(base) | 101000 | ttttt | bbbbb | fffff | fffff | ffffff | * |
 | *MOV rd, rs| 000000 | ddddd | sssss | 00000 | 00000 | 100000 | rd <- rs |
 
 // b -> base  
 // f -> offset  
 // * -> syntax sugar  
+
+### Data Move (Float)
+| Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| LWF rd, offset(base) | 110001 | ddddd | bbbbb | fffff | fffff | ffffff | rd <- M[base + offset] |
+| SWF rt, offset(base) | 111001 | ttttt | bbbbb | fffff | fffff | ffffff | M[base + offset] <- rt |
+| *MOVF rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000000 | rd <- rt |
 
 ### Branch
 |Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
@@ -74,12 +81,24 @@ rd ... target operand
 // a -> address  
 // h -> hint (to be ignored)  
 
+### In/Out
+| Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| INB rd | 111111 | ddddd | 00000 | 00000 | 00000 | 000000 | rd <- in(byte) |
+| IN rd | 111111 | ddddd | 00000 | 00000 | 00011 | 000000 | rd <- in(word) |
+| OUTB rs | 111111 | 00000 | sssss | 00000 | 00000 | 000001 | out(byte) <- rs |
+| OUT rs | 111111 | 00000 | sssss | 00000 | 00011 | 000001 | out(word) <- rs |
+
+### In/Out (Float)
+| Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| INF rd | 111111 | ddddd | 00000 | 00000 | 00011 | 000010 | rd <- in(byte) |
+| OUTF rs | 111111 | 00000 | sssss | 00000 | 00011 | 000011 | out(byte) <- rs |
+
 ### Other
 | Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | NOP | 000000 | 00000 | 00000 | 00000 | 00000 | 000000 | do nothing |
-| OUT rs | 111111 | 00000 | sssss | ***** | ***** | ****** | * |
-
 
 ## funct field list (opcode = 000000)
 | Instruction | funct |
