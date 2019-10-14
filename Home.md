@@ -62,8 +62,8 @@ rd ... target operand
 ### Data Move (Float)
 | Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| LWF rd, offset(base) | 110001 | ddddd | bbbbb | fffff | fffff | ffffff | rd <- M[base + offset] |
-| SWF rt, offset(base) | 111001 | ttttt | bbbbb | fffff | fffff | ffffff | M[base + offset] <- rt |
+| LF rd, offset(base) | 110001 | ddddd | bbbbb | fffff | fffff | ffffff | rd <- M[base + offset] |
+| SF rt, offset(base) | 111001 | ttttt | bbbbb | fffff | fffff | ffffff | M[base + offset] <- rt |
 | *MOVF rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000000 | rd <- rt |
 
 ### Branch
