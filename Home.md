@@ -34,6 +34,8 @@ rd ... target operand
 | SRL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 | rd <- rs >> rt[4:0] |
 | SLL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 | rd <- rs << rt[4:0] |
 
+// m -> immediate  
+
 ### Arithmetric (Float)
 | Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -42,9 +44,9 @@ rd ... target operand
 | FMUL rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 000010 | rd <- rs *. rt |
 | FDIV rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 000011 | rd <- rs /. rt |
 | SQRT rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000100 | rd <- sqrt(rs) |
+| SLTF rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 001000 | *rd[0] <- rs < rt |
 
-// m -> immediate  
-
+// * rd is general register
 
 ### Data Move
 | Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
