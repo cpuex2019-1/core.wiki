@@ -127,6 +127,16 @@ rd ... target operand
 | NOR | 100111 |
 | SLT | 101010 |
 
+## funct field list (opcode = 010001)
+| Instruction | funct |
+|:-:|:-:|
+| FADD | 000000 |
+| FSUB | 000001 |
+| FMUL | 000010 |
+| FDIV | 000011 |
+| SQRT | 000100 |
+| SLTF | 001000 |
+| FNEG | 001001 |
 
 ### Opcode list
 | Instruction | opcode | format |
@@ -143,5 +153,8 @@ rd ... target operand
 | LW | 100011 | I |
 | SB | 101000 | I |
 | SW | 101011 | I |
+| LF | 110001 | J |
 | BC | 110010 | J |
+| SF | 111001 | J |
+| IN | 111111 | R |
 | OUT | 111111 | R |
