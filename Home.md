@@ -45,6 +45,7 @@ rd ... target operand
 | FDIV rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 000011 | rd <- rs /. rt |
 | SQRT rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000100 | rd <- sqrt(rs) |
 | SLTF rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 001000 | *rd[0] <- rs < rt |
+| FNEG rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001001 | rd <- -rs |
 
 // * rd is general register
 
