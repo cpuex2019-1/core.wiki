@@ -67,7 +67,7 @@ rd ... target operand
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | LF rd, offset(base) | 110001 | ddddd | bbbbb | fffff | fffff | ffffff | rd <- M[base + offset] |
 | SF rt, offset(base) | 111001 | ttttt | bbbbb | fffff | fffff | ffffff | M[base + offset] <- rt |
-| *MOVF rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000000 | rd <- rt |
+| MOVF rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 111111 | rd <- rs |
 
 ### Branch
 |Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
@@ -137,6 +137,7 @@ rd ... target operand
 | SQRT | 000100 |
 | SLTF | 001000 |
 | FNEG | 001001 |
+| MOVF | 111111 |
 
 ### Opcode list
 | Instruction | opcode | format |
