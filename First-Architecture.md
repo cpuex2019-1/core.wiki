@@ -1,5 +1,4 @@
-# Specification of NIKUJAGA Architecture
-Last modified: 2019/10/7 18:40  
+# Specification of NIKUJAGA 1st Architecture
 
 ## Mnemonic -> Byte code  
 R format ... op(6) rs(5) rt(5) rd(5) shamt(5) funct(6)  
