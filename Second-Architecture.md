@@ -9,6 +9,8 @@ rs ... left source operand
 rt ... right source operand  
 rd ... target operand  
 
+\# ... unimplemented
+
 ### Arithmetric & Logic
 | Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -16,8 +18,7 @@ rd ... target operand
 | ADDI rd, rs, immediate | 001000 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs + immediate |
 | SUB rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100010 | rd <- rs - rt |
 | MUL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011000 | rd <- rs * rt |
-| DIV rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011010 | rd <- rs / rt |
-| MOD rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00011 | 011010 | rd <- rs % rt |
+| #DIV10 rd, rs, rt | 000000 | ddddd | sssss | 01010 | 00010 | 011010 | rd <- rs / 10 |
 | SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 | if rs < rt then rd <- 1 else rd <- 0 |
 | AND rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100100 | rd <- rs AND rt |
 | ANDI rd, rs, immediate | 001100 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs AND immediate |
@@ -32,8 +33,10 @@ rd ... target operand
 | SRA rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000111 | rd <- rs >>> rt[4:0] |
 | SRL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 | rd <- rs >> rt[4:0] |
 | SLL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 | rd <- rs << rt[4:0] |
+| #ITOF rd, rs | 000000 | ddddd | sssss | 00000 | 00000 | 001100 | *rd <- itof(rs) |
 
 // m -> immediate  
+// * rd is floating point register
 
 ### Arithmetric (Float)
 | Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
@@ -43,8 +46,14 @@ rd ... target operand
 | FMUL rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 000010 | rd <- rs *. rt |
 | FDIV rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 000011 | rd <- rs /. rt |
 | SQRT rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000100 | rd <- sqrt(rs) |
+| #SIN rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000101 | rd <- sin(rs) |
+| #COS rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000110 | rd <- cos(rs) |
+| #ATAN rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000111 | rd <- atan(rs) |
 | SLTF rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 001000 | *rd[0] <- rs < rt |
 | FNEG rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001001 | rd <- -rs |
+| #FABS rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001010 | rd <- abs(rs) |
+| #FLOOR rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001011 | rd <- floor(rs) |
+| #FTOI rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001100 | *rd <- ftoi(rs) |
 
 // * rd is general register
 
@@ -114,9 +123,9 @@ rd ... target operand
 | SRA | 000111 |
 | JR | 001001 |
 | JALR | 001001 |
+| #ITOF | 001100 |
 | MUL | 011000 |
-| DIV | 011010 |
-| MOD | 011010 |
+| #DIV10 | 011010 |
 | ADD | 100000 |
 | *MOV | 100000 |
 | SUB | 100010 |
@@ -134,8 +143,14 @@ rd ... target operand
 | FMUL | 000010 |
 | FDIV | 000011 |
 | SQRT | 000100 |
+| #SIN | 000101 |
+| #COS | 000110 |
+| #ATAN | 000111 |
 | SLTF | 001000 |
 | FNEG | 001001 |
+| #FABS | 001010 |
+| #FLOOR | 001011 |
+| #FTOI | 001100 |
 | MOVF | 111111 |
 
 ### Opcode list
