@@ -18,7 +18,7 @@ rd ... target operand
 | ADDI rd, rs, immediate | 001000 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs + immediate |
 | SUB rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100010 | rd <- rs - rt |
 | MUL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011000 | rd <- rs * rt |
-| #DIV10 rd, rs, rt | 000000 | ddddd | sssss | 01010 | 00010 | 011010 | rd <- rs / 10 |
+| DIV10 rd, rs, rt | 000000 | ddddd | sssss | 01010 | 00010 | 011010 | rd <- rs / 10 |
 | SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 | if rs < rt then rd <- 1 else rd <- 0 |
 | AND rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100100 | rd <- rs AND rt |
 | ANDI rd, rs, immediate | 001100 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs AND immediate |
@@ -51,7 +51,7 @@ rd ... target operand
 | #ATAN rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 000111 | rd <- atan(rs) |
 | SLTF rd, rs, rt | 010001 | ddddd | sssss | ttttt | 00000 | 001000 | *rd[0] <- rs < rt |
 | FNEG rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001001 | rd <- -rs |
-| #FABS rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001010 | rd <- abs(rs) |
+| FABS rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001010 | rd <- abs(rs) |
 | #FLOOR rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001011 | rd <- floor(rs) |
 | #FTOI rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001100 | *rd <- ftoi(rs) |
 
@@ -125,7 +125,7 @@ rd ... target operand
 | JALR | 001001 |
 | #ITOF | 001100 |
 | MUL | 011000 |
-| #DIV10 | 011010 |
+| DIV10 | 011010 |
 | ADD | 100000 |
 | *MOV | 100000 |
 | SUB | 100010 |
@@ -148,7 +148,7 @@ rd ... target operand
 | #ATAN | 000111 |
 | SLTF | 001000 |
 | FNEG | 001001 |
-| #FABS | 001010 |
+| FABS | 001010 |
 | #FLOOR | 001011 |
 | #FTOI | 001100 |
 | MOVF | 111111 |
