@@ -18,7 +18,7 @@ rd ... target operand
 | ADDI rd, rs, immediate | 001000 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs + immediate |
 | SUB rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100010 | rd <- rs - rt |
 | MUL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00010 | 011000 | rd <- rs * rt |
-| DIV10 rd, rs, rt | 000000 | ddddd | sssss | 01010 | 00010 | 011010 | rd <- rs / 10 |
+| DIV10 rd, rs | 000000 | ddddd | sssss | 01010 | 00010 | 011010 | rd <- rs / 10 |
 | SLT rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 101010 | if rs < rt then rd <- 1 else rd <- 0 |
 | AND rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 100100 | rd <- rs AND rt |
 | ANDI rd, rs, immediate | 001100 | ddddd | sssss | mmmmm | mmmmm | mmmmmm | rd <- rs AND immediate |
