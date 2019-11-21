@@ -33,7 +33,7 @@ rd ... target operand
 | SRA rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000111 | rd <- rs >>> rt[4:0] |
 | SRL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000110 | rd <- rs >> rt[4:0] |
 | SLL rd, rs, rt | 000000 | ddddd | sssss | ttttt | 00000 | 000100 | rd <- rs << rt[4:0] |
-| #ITOF rd, rs | 000000 | ddddd | sssss | 00000 | 00000 | 001100 | *rd <- itof(rs) |
+| ITOF rd, rs | 000000 | ddddd | sssss | 00000 | 00000 | 001100 | *rd <- itof(rs) |
 
 // m -> immediate  
 // * rd is floating point register
@@ -53,7 +53,7 @@ rd ... target operand
 | FNEG rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001001 | rd <- -rs |
 | FABS rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001010 | rd <- abs(rs) |
 | #FLOOR rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001011 | rd <- floor(rs) |
-| #FTOI rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001100 | *rd <- ftoi(rs) |
+| FTOI rd, rs | 010001 | ddddd | sssss | 00000 | 00000 | 001100 | *rd <- ftoi(rs) |
 
 // * rd is general register
 
@@ -123,7 +123,7 @@ rd ... target operand
 | SRA | 000111 |
 | JR | 001001 |
 | JALR | 001001 |
-| #ITOF | 001100 |
+| ITOF | 001100 |
 | MUL | 011000 |
 | DIV10 | 011010 |
 | ADD | 100000 |
@@ -150,7 +150,7 @@ rd ... target operand
 | FNEG | 001001 |
 | FABS | 001010 |
 | #FLOOR | 001011 |
-| #FTOI | 001100 |
+| FTOI | 001100 |
 | MOVF | 111111 |
 
 ### Opcode list
