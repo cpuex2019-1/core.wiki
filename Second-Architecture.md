@@ -61,9 +61,7 @@ rd ... target operand
 | Instruction | op | rd | rs | rt | shamt | funct | pseudo code |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | LW rd, offset(base) | 100011 | ddddd | bbbbb | fffff | fffff | ffffff | rd <- M[base + offset] |
-| LB rd, offset(base) | 100000 | ddddd | bbbbb | fffff | fffff | ffffff | * |
 | SW rt, offset(base) | 101011 | ttttt | bbbbb | fffff | fffff | ffffff | M[base + offset] <- rt |
-| SB rt, offset(base) | 101000 | ttttt | bbbbb | fffff | fffff | ffffff | * |
 | *MOV rd, rs| 000000 | ddddd | sssss | 00000 | 00000 | 100000 | rd <- rs |
 
 // b -> base  
@@ -164,9 +162,7 @@ rd ... target operand
 | ANDI | 001100 | I |
 | ORI | 001101 | I |
 | XORI | 001110 | I |
-| LB | 100000 | I |
 | LW | 100011 | I |
-| SB | 101000 | I |
 | SW | 101011 | I |
 | LF | 110001 | J |
 | BC | 110010 | J |
